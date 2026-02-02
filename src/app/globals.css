@@ -25,6 +25,18 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Global cursor styles for buttons and interactive elements */
+button:not(:disabled),
+a,
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
 /* Custom animations for loading states */
 @keyframes fadeIn {
   from {
@@ -32,6 +44,20 @@ body {
     transform: scale(0.95);
   }
   to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes scaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
     opacity: 1;
     transform: scale(1);
   }
@@ -55,8 +81,23 @@ body {
   }
 }
 
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 .animate-fadeIn {
   animation: fadeIn 0.3s ease-out;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .animate-spin-slow {
@@ -65,6 +106,110 @@ body {
 
 .animate-loading-bar {
   animation: loading-bar 1.5s ease-in-out infinite;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.3s ease-out;
+}
+
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animation-delay-400 {
+  animation-delay: 400ms;
+}
+
+/* Consistent Typography Scale */
+.text-page-title {
+  @apply text-xl md:text-2xl lg:text-3xl font-bold text-gray-800;
+}
+
+.text-section-title {
+  @apply text-base md:text-lg lg:text-xl font-semibold text-gray-800;
+}
+
+.text-card-title {
+  @apply text-sm md:text-base font-semibold text-gray-800;
+}
+
+.text-body {
+  @apply text-sm md:text-base text-gray-700;
+}
+
+.text-small {
+  @apply text-xs md:text-sm text-gray-600;
+}
+
+.text-tiny {
+  @apply text-xs text-gray-500;
+}
+
+/* Consistent Spacing */
+.page-padding {
+  @apply p-3 md:p-4 lg:p-6;
+}
+
+.card-padding {
+  @apply p-3 md:p-4 lg:p-5;
+}
+
+.section-spacing {
+  @apply space-y-3 md:space-y-4 lg:space-y-6;
+}
+
+/* Responsive Buttons */
+.btn-primary {
+  @apply px-4 py-2 md:px-5 md:py-2.5 text-sm md:text-base font-medium rounded-lg transition-all;
+}
+
+.btn-secondary {
+  @apply px-3 py-1.5 md:px-4 md:py-2 text-xs md:text-sm font-medium rounded-lg transition-all;
+}
+
+/* Responsive Cards */
+.card {
+  @apply bg-white rounded-xl shadow-sm border border-purple-100 overflow-hidden;
+}
+
+/* Responsive Grid */
+.responsive-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4 lg:gap-6;
+}
+
+/* Responsive Table */
+.responsive-table-container {
+  @apply overflow-x-auto -mx-2 md:mx-0;
+}
+
+.responsive-table {
+  @apply w-full min-w-max;
+}
+
+/* Responsive Header */
+.page-header {
+  @apply flex flex-col md:flex-row items-start md:items-center justify-between gap-3 md:gap-4 mb-4 md:mb-6;
+}
+
+/* Mobile Menu */
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none;
+  }
+  
+  .show-mobile {
+    display: block;
+  }
+}
+
+@media (min-width: 769px) {
+  .hide-desktop {
+    display: none;
+  }
+  
+  .show-desktop {
+    display: block;
+  }
 }
 
 .animation-delay-200 {

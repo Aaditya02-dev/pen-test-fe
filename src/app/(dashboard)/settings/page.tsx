@@ -41,21 +41,23 @@ export default function SettingsPage() {
       method: "POST",
       credentials: "include",
     });
-    window.location.href = "/login";
+    // Use replace() instead of href to prevent back button navigation
+    // This replaces the current history entry instead of adding a new one
+    window.location.replace("/login");
   };
 
   return (
-    <div className="p-2 md:p-4">
+    <div className="page-padding">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4">
-        <h1 className="text-lg sm:text-xl font-bold text-gray-800">Log Report</h1>
+      <div className="page-header">
+        <h1 className="text-page-title">Log Report</h1>
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
           {/* Search Bar */}
           <div className="relative w-full sm:w-auto">
             <input
               type="text"
               placeholder="Search..."
-              className="w-full sm:w-80 px-4 py-2 pl-4 pr-10 rounded-full bg-indigo-100 text-gray-700 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full sm:w-64 md:w-72 lg:w-80 px-3 md:px-4 py-2 pl-3 md:pl-4 pr-10 rounded-full bg-indigo-100 text-sm md:text-base text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -77,12 +79,12 @@ export default function SettingsPage() {
           <div className="relative" ref={dropdownRef}>
             <button
               onClick={() => setShowDropdown(!showDropdown)}
-              className="flex items-center gap-3 bg-white px-4 py-2 rounded-full shadow hover:shadow-md transition-shadow"
+              className="flex items-center gap-2 md:gap-3 bg-white px-3 md:px-4 py-2 rounded-full shadow hover:shadow-md transition-shadow"
             >
-              <div className="w-8 h-8 bg-gradient-to-br from-pink-400 to-orange-400 rounded-full flex items-center justify-center text-white font-semibold text-sm">
+              <div className="w-7 h-7 md:w-8 md:h-8 bg-gradient-to-br from-pink-400 to-orange-400 rounded-full flex items-center justify-center text-white font-semibold text-xs md:text-sm">
                 {user?.first_name?.[0] || 'U'}{user?.last_name?.[0] || 'U'}
               </div>
-              <span className="text-sm font-medium text-gray-700">
+              <span className="text-xs md:text-sm font-medium text-gray-700 hidden sm:inline">
                 {user?.first_name && user?.last_name ? `${user.first_name} ${user.last_name}` : 'User'}
               </span>
               <svg

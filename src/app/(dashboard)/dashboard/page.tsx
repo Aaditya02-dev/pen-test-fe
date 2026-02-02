@@ -191,21 +191,23 @@ export default function DashboardPage() {
       method: "POST",
       credentials: "include",
     });
-    window.location.href = "/login";
+    // Use replace() instead of href to prevent back button navigation
+    // This replaces the current history entry instead of adding a new one
+    window.location.replace("/login");
   };
 
   return (
-    <div className="p-2 md:p-4">
+    <div className="page-padding">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4">
-        <h1 className="text-lg sm:text-xl font-bold text-gray-800">Home</h1>
+      <div className="page-header">
+        <h1 className="text-page-title">Home</h1>
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
           {/* Search Bar */}
           <div className="relative w-full sm:w-auto">
             <input
               type="text"
               placeholder="Search..."
-              className="w-full sm:w-64 px-3 py-1.5 pl-3 pr-8 text-sm rounded-full bg-indigo-100 text-gray-700 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full sm:w-64 md:w-72 lg:w-80 px-3 md:px-4 py-2 pl-3 md:pl-4 pr-10 rounded-full bg-indigo-100 text-sm md:text-base text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -227,12 +229,12 @@ export default function DashboardPage() {
           <div className="relative" ref={dropdownRef}>
             <button
               onClick={() => setShowDropdown(!showDropdown)}
-              className="flex items-center gap-2 bg-white px-3 py-1.5 rounded-full shadow hover:shadow-md transition-shadow"
+              className="flex items-center gap-2 md:gap-3 bg-white px-3 md:px-4 py-2 rounded-full shadow hover:shadow-md transition-shadow"
             >
-              <div className="w-7 h-7 bg-gradient-to-br from-pink-400 to-orange-400 rounded-full flex items-center justify-center text-white font-semibold text-xs">
+              <div className="w-7 h-7 md:w-8 md:h-8 bg-gradient-to-br from-pink-400 to-orange-400 rounded-full flex items-center justify-center text-white font-semibold text-xs md:text-sm">
                 {user?.first_name?.[0] || 'U'}{user?.last_name?.[0] || 'U'}
               </div>
-              <span className="text-sm font-medium text-gray-700">
+              <span className="text-xs md:text-sm font-medium text-gray-700 hidden sm:inline">
                 {user?.first_name && user?.last_name ? `${user.first_name} ${user.last_name}` : 'User'}
               </span>
               <svg
@@ -292,33 +294,33 @@ export default function DashboardPage() {
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-4 md:mb-5">
         {/* Card 1 - Total Applications */}
-        <div className="bg-white rounded-xl p-4 shadow-sm border border-purple-100">
-          <div className="flex items-start gap-3">
-            <div className="w-12 h-12 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center">
+        <div className="card p-3 md:p-4">
+          <div className="flex items-start gap-2">
+            <div className="w-10 h-10 md:w-11 md:h-11 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center flex-shrink-0">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
                 strokeWidth={1.5}
                 stroke="currentColor"
-                className="w-6 h-6 text-white"
+                className="w-5 h-5 md:w-6 md:h-6 text-white"
               >
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
               </svg>
             </div>
-            <div className="flex-1">
-              <p className="text-2xl font-bold text-gray-800">1520</p>
-              <p className="text-xs text-gray-600">Total Applications</p>
+            <div className="flex-1 min-w-0">
+              <p className="text-lg md:text-xl lg:text-2xl font-bold text-gray-800">1520</p>
+              <p className="text-[10px] md:text-xs text-gray-600">Total Applications</p>
             </div>
           </div>
         </div>
 
         {/* Card 2 - Total Vulnerabilities */}
-        <div className="bg-white rounded-xl p-4 shadow-sm border border-purple-100">
-          <div className="flex items-start gap-3">
-            <div className="w-12 h-12 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center">
+        <div className="card p-3 md:p-4">
+          <div className="flex items-start gap-2">
+            <div className="w-10 h-10 md:w-11 md:h-11 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center flex-shrink-0">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
@@ -330,72 +332,72 @@ export default function DashboardPage() {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
               </svg>
             </div>
-            <div className="flex-1">
-              <p className="text-2xl font-bold text-gray-800">357</p>
-              <p className="text-xs text-gray-600">Total Vulnerabilities</p>
+            <div className="flex-1 min-w-0">
+              <p className="text-lg md:text-xl lg:text-2xl font-bold text-gray-800">357</p>
+              <p className="text-[10px] md:text-xs text-gray-600">Total Vulnerabilities</p>
             </div>
           </div>
         </div>
 
         {/* Card 3 - Validated as Exploitable */}
-        <div className="bg-white rounded-xl p-4 shadow-sm border border-purple-100">
-          <div className="flex items-start gap-3">
-            <div className="w-12 h-12 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center">
+        <div className="card p-3 md:p-4">
+          <div className="flex items-start gap-2">
+            <div className="w-10 h-10 md:w-11 md:h-11 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center flex-shrink-0">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
                 strokeWidth={1.5}
                 stroke="currentColor"
-                className="w-6 h-6 text-white"
+                className="w-5 h-5 md:w-6 md:h-6 text-white"
               >
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
               </svg>
             </div>
-            <div className="flex-1">
-              <p className="text-2xl font-bold text-gray-800">65</p>
-              <p className="text-xs text-gray-600">Validated as Exploitable</p>
+            <div className="flex-1 min-w-0">
+              <p className="text-lg md:text-xl lg:text-2xl font-bold text-gray-800">65</p>
+              <p className="text-[10px] md:text-xs text-gray-600">Validated as Exploitable</p>
             </div>
           </div>
         </div>
 
         {/* Card 4 - Validated as Not Exploitable */}
-        <div className="bg-white rounded-xl p-4 shadow-sm border border-purple-100">
-          <div className="flex items-start gap-3">
-            <div className="w-12 h-12 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center">
+        <div className="card p-3 md:p-4">
+          <div className="flex items-start gap-2">
+            <div className="w-10 h-10 md:w-11 md:h-11 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center flex-shrink-0">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
                 strokeWidth={1.5}
                 stroke="currentColor"
-                className="w-6 h-6 text-white"
+                className="w-5 h-5 md:w-6 md:h-6 text-white"
               >
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
               </svg>
             </div>
-            <div className="flex-1">
-              <p className="text-2xl font-bold text-gray-800">128</p>
-              <p className="text-xs text-gray-600">Validated as Not Exploitable</p>
+            <div className="flex-1 min-w-0">
+              <p className="text-lg md:text-xl lg:text-2xl font-bold text-gray-800">128</p>
+              <p className="text-[10px] md:text-xs text-gray-600">Validated as Not Exploitable</p>
             </div>
           </div>
         </div>
       </div>
 
       {/* Recent Activity Table */}
-      <div className="bg-white rounded-xl shadow-sm border border-purple-100 overflow-hidden mb-4">
-        <div className="p-4 border-b border-purple-100">
-          <h2 className="text-base font-semibold text-gray-800">Recent Activity</h2>
+      <div className="card mb-4 md:mb-6">
+        <div className="card-padding border-b border-purple-100">
+          <h2 className="text-card-title">Recent Activity</h2>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full">
+        <div className="responsive-table-container">
+          <table className="responsive-table">
             <thead>
               <tr className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white">
-                <th className="px-4 py-3 text-left text-xs font-semibold">Investigation ID</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold">Vulnerability Name</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold">Application Name</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold">Summary</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold">Action</th>
+                <th className="px-2 md:px-4 py-2 md:py-3 text-left text-xs md:text-sm font-semibold">Investigation ID</th>
+                <th className="px-2 md:px-4 py-2 md:py-3 text-left text-xs md:text-sm font-semibold">Vulnerability Name</th>
+                <th className="px-2 md:px-4 py-2 md:py-3 text-left text-xs md:text-sm font-semibold">Application Name</th>
+                <th className="px-2 md:px-4 py-2 md:py-3 text-left text-xs md:text-sm font-semibold">Summary</th>
+                <th className="px-2 md:px-4 py-2 md:py-3 text-left text-xs md:text-sm font-semibold">Action</th>
               </tr>
             </thead>
             <tbody>

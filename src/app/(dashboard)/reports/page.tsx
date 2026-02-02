@@ -56,7 +56,9 @@ export default function ReportsPage() {
       method: "POST",
       credentials: "include",
     });
-    window.location.href = "/login";
+    // Use replace() instead of href to prevent back button navigation
+    // This replaces the current history entry instead of adding a new one
+    window.location.replace("/login");
   };
 
   const getSeverityColor = (severity: string) => {
@@ -86,17 +88,17 @@ export default function ReportsPage() {
   };
 
   return (
-    <div className="p-2 md:p-4">
+    <div className="page-padding">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4">
-        <h1 className="text-lg sm:text-xl font-bold text-gray-800">Report & Dashboard</h1>
+      <div className="page-header">
+        <h1 className="text-page-title">Report & Dashboard</h1>
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
           {/* Search Bar */}
           <div className="relative w-full sm:w-auto">
             <input
               type="text"
               placeholder="Search..."
-              className="w-full sm:w-80 px-4 py-2 pl-4 pr-10 rounded-full bg-indigo-100 text-gray-700 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full sm:w-64 md:w-72 lg:w-80 px-3 md:px-4 py-2 pl-3 md:pl-4 pr-10 rounded-full bg-indigo-100 text-sm md:text-base text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -118,12 +120,12 @@ export default function ReportsPage() {
           <div className="relative" ref={dropdownRef}>
             <button
               onClick={() => setShowDropdown(!showDropdown)}
-              className="flex items-center gap-3 bg-white px-4 py-2 rounded-full shadow hover:shadow-md transition-shadow"
+              className="flex items-center gap-2 md:gap-3 bg-white px-3 md:px-4 py-2 rounded-full shadow hover:shadow-md transition-shadow"
             >
-              <div className="w-8 h-8 bg-gradient-to-br from-pink-400 to-orange-400 rounded-full flex items-center justify-center text-white font-semibold text-sm">
+              <div className="w-7 h-7 md:w-8 md:h-8 bg-gradient-to-br from-pink-400 to-orange-400 rounded-full flex items-center justify-center text-white font-semibold text-xs md:text-sm">
                 {user?.first_name?.[0] || 'U'}{user?.last_name?.[0] || 'U'}
               </div>
-              <span className="text-sm font-medium text-gray-700">
+              <span className="text-xs md:text-sm font-medium text-gray-700 hidden sm:inline">
                 {user?.first_name && user?.last_name ? `${user.first_name} ${user.last_name}` : 'User'}
               </span>
               <svg
@@ -214,16 +216,16 @@ export default function ReportsPage() {
       {/* Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
         {/* Total Targets */}
-        <div className="bg-white rounded-xl p-3 shadow-sm border border-purple-100 relative">
-          <div className="flex items-center gap-2 mb-1">
-            <div className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center">
+        <div className="bg-white rounded-2xl p-6 shadow-sm border border-purple-100 relative">
+          <div className="flex items-center gap-3 mb-2">
+            <div className="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
                 strokeWidth={1.5}
                 stroke="currentColor"
-                className="w-5 h-5 text-indigo-600"
+                className="w-6 h-6 text-indigo-600"
               >
                 <path
                   strokeLinecap="round"
@@ -232,10 +234,10 @@ export default function ReportsPage() {
                 />
               </svg>
             </div>
-            <span className="absolute top-2 right-2 text-xs font-medium text-green-600">+6%</span>
+            <span className="absolute top-4 right-4 text-xs font-medium text-green-600">+6%</span>
           </div>
-          <p className="text-xs text-gray-600 mb-0.5">Total Targets</p>
-          <p className="text-2xl font-bold text-gray-800">42</p>
+          <p className="text-sm text-gray-600 mb-1">Total Targets</p>
+          <p className="text-3xl font-bold text-gray-800">42</p>
         </div>
 
         {/* Critical Vulns */}

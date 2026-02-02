@@ -16,15 +16,20 @@ function getCookie(name: string) {
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("");
-  const [userId, setUserId] = useState("");
-  const [password, setPassword] = useState("");
+  // const [email, setEmail] = useState("");
+  // const [userId, setUserId] = useState("");
+  // const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("rohitpatnaik28@gmail.com");
+  const [userId, setUserId] = useState("rohitpatnaik28@gmail.com");
+  const [password, setPassword] = useState("polosoft@321");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleLogin = async () => {
     setError("");
+    setIsLoading(true);
     try {
       // First, get CSRF token by hitting any safe endpoint or getting it from cookie
       // Django sets csrftoken cookie automatically
@@ -41,14 +46,11 @@ export default function LoginPage() {
         csrfToken = getCookie('csrftoken');
       }
       
-      console.log("CSRF Token:", csrfToken);
-
       // Prepare login data - backend expects email and password
       const loginData = { 
         email: email,
         password 
       };
-      console.log("Sending login data:", { email, password: "***" });
 
       // Make the login request with CSRF token
       const response = await axios.post(
@@ -63,15 +65,14 @@ export default function LoginPage() {
         }
       );
 
-      console.log("Login response:", response);
       
       if (response.data.status === "ok") {
         router.push("/dashboard");
+      } else {
+        setIsLoading(false);
       }
     } catch (err: any) {
-      console.error("Login error:", err);
-      console.error("Error response:", err.response?.data);
-      console.error("Error status:", err.response?.status);
+      setIsLoading(false);
       
       if (err.response) {
         // Server responded with error
@@ -102,14 +103,15 @@ export default function LoginPage() {
   };
 
   return (
-    <>
+    <div className="flex min-h-screen w-full bg-gradient-to-br from-purple-50 via-indigo-50 to-purple-100 relative overflow-hidden">
+      {/* Unified Decorative circles for entire background */}
+      <div className="absolute top-10 right-20 w-32 h-32 md:w-64 md:h-64 bg-purple-200 rounded-full opacity-30 blur-3xl"></div>
+      <div className="absolute bottom-20 left-10 w-48 h-48 md:w-80 md:h-80 bg-indigo-200 rounded-full opacity-20 blur-3xl"></div>
+      <div className="absolute top-1/2 left-1/4 w-40 h-40 md:w-60 md:h-60 bg-purple-300 rounded-full opacity-10 blur-3xl"></div>
+      <div className="absolute top-1/3 right-1/3 w-40 h-40 md:w-60 md:h-60 bg-indigo-300 rounded-full opacity-10 blur-3xl"></div>
+      
       {/* Left Side - Login Form */}
-      <div className="w-full lg:w-1/2 min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 via-indigo-50 to-purple-100 relative overflow-hidden p-4 md:p-8">
-        {/* Decorative circles */}
-        <div className="absolute top-10 right-20 w-32 h-32 md:w-64 md:h-64 bg-purple-200 rounded-full opacity-30 blur-3xl"></div>
-        <div className="absolute bottom-20 left-10 w-48 h-48 md:w-80 md:h-80 bg-indigo-200 rounded-full opacity-20 blur-3xl"></div>
-        <div className="absolute top-1/2 left-1/4 w-40 h-40 md:w-60 md:h-60 bg-purple-300 rounded-full opacity-10 blur-3xl"></div>
-        
+      <div className="w-full lg:w-1/2 min-h-screen flex items-center justify-center relative p-4 md:p-8 z-10">
         <div className="bg-white w-full max-w-md mx-auto p-6 md:p-8 rounded-2xl shadow-xl relative z-10">
           {/* Logo and Brand */}
           <div className="flex items-center justify-start mb-5">
@@ -144,7 +146,7 @@ export default function LoginPage() {
               <input
                 type="email"
                 placeholder="helloexample@gmail.com"
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-purple-50/50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 bg-purple-50/50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all placeholder:text-gray-400"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
@@ -158,7 +160,7 @@ export default function LoginPage() {
               <input
                 type="text"
                 placeholder="hello@123"
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-purple-50/50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 bg-purple-50/50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all placeholder:text-gray-400"
                 value={userId}
                 onChange={(e) => setUserId(e.target.value)}
               />
@@ -173,7 +175,7 @@ export default function LoginPage() {
                 <input
                   type={showPassword ? "text" : "password"}
                   placeholder="••••••••••••"
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-purple-50/50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all pr-10"
+                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 bg-purple-50/50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all pr-10 placeholder:text-gray-400"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
@@ -215,9 +217,16 @@ export default function LoginPage() {
             {/* Login Button */}
             <button
               onClick={handleLogin}
-              className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white py-2.5 rounded-lg text-sm font-medium shadow-lg shadow-indigo-500/30 transition-all duration-200"
+              disabled={isLoading}
+              className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white py-2.5 rounded-lg text-sm font-medium shadow-lg shadow-indigo-500/30 transition-all duration-200 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
-              Login
+              {isLoading && (
+                <svg className="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+              )}
+              {isLoading ? "Logging in..." : "Login"}
             </button>
 
             {/* Sign Up Link */}
@@ -239,31 +248,162 @@ export default function LoginPage() {
         </div>
       </div>
 
-      {/* Right Side - Image */}
-      <div className="hidden lg:flex w-1/2 min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-teal-900 items-center justify-center relative overflow-hidden">
-        {/* Background grid pattern */}
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxkZWZzPjxwYXR0ZXJuIGlkPSJncmlkIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxwYXRoIGQ9Ik0gNDAgMCBMIDAgMCAwIDQwIiBmaWxsPSJub25lIiBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')] opacity-20"></div>
-        
-        {/* Lock Image */}
-        <div className="relative z-10 w-full h-full flex items-center justify-center p-4">
-          <div className="relative w-full max-w-lg h-auto">
-            {/* Glowing effect behind image */}
-            <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/20 to-blue-600/20 rounded-full blur-3xl animate-pulse"></div>
-            
-            {/* Actual lock image */}
-            <div className="relative w-full h-full flex items-center justify-center">
-              <Image
-                src="/lock-security.png"
-                alt="Cybersecurity Lock"
-                width={500}
-                height={500}
-                className="object-contain drop-shadow-2xl max-h-[80vh]"
-                priority
-              />
+      {/* Right Side - Tier Information */}
+      <div className="hidden lg:flex w-1/2 h-screen items-center justify-center relative z-10 pl-8 pr-4">
+        {/* Tier Cards Container */}
+        <div className="relative z-10 w-full">
+          {/* Premium Header */}
+          <div className="text-center mb-6">
+            <div className="inline-block mb-3">
+              <div className="flex items-center justify-center gap-2 px-4 py-1.5 bg-gradient-to-r from-white/90 to-white/80 backdrop-blur-md border border-indigo-300/50 rounded-full shadow-lg shadow-indigo-500/20">
+                <div className="relative">
+                  <div className="w-1.5 h-1.5 bg-indigo-500 rounded-full animate-pulse"></div>
+                  <div className="absolute inset-0 w-1.5 h-1.5 bg-indigo-400 rounded-full animate-ping"></div>
+                </div>
+                <span className="text-indigo-700 text-[10px] font-bold tracking-widest uppercase bg-gradient-to-r from-indigo-700 to-purple-700 bg-clip-text text-transparent">Security Tiers</span>
+              </div>
+            </div>
+            {/* <h2 className="text-2xl md:text-3xl font-extrabold mb-2 bg-gradient-to-r from-gray-800 via-gray-900 to-indigo-900 bg-clip-text text-transparent">
+              Choose Your Protection
+            </h2> */}
+            {/* <p className="text-gray-600 text-xs font-semibold max-w-md mx-auto">
+              Enterprise-grade penetration testing solutions
+            </p> */}
+          </div>
+
+          {/* Premium Tier Cards */}
+          <div className="space-y-3.5">
+            {/* Tier 1: Radar Scan */}
+            <div className="group relative bg-white rounded-xl p-4 shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-cyan-100/50 hover:border-cyan-300/50 overflow-hidden">
+              {/* Colored accent border on left */}
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b from-cyan-400 via-cyan-500 to-blue-600 rounded-l-xl group-hover:w-2 transition-all"></div>
+              {/* Subtle gradient overlay */}
+              <div className="absolute inset-0 bg-gradient-to-br from-cyan-50/30 via-transparent to-blue-50/30 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              
+              <div className="relative flex items-start gap-3 pl-2">
+                <div className="relative flex-shrink-0">
+                  <div className="absolute inset-0 bg-cyan-400/40 rounded-lg blur-md group-hover:blur-lg transition-all"></div>
+                  <div className="relative bg-gradient-to-br from-cyan-400 via-cyan-500 to-blue-600 rounded-lg p-2.5 shadow-xl shadow-cyan-500/50 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
+                    <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                  </div>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <h3 className="text-lg font-extrabold text-gray-900">
+                      Tier 1: Radar Scan
+                    </h3>
+                    <div className="px-2.5 py-0.5 bg-gradient-to-r from-cyan-500 via-cyan-600 to-blue-600 rounded-md text-white text-[9px] font-black uppercase tracking-wider shadow-lg shadow-cyan-500/40 animate-pulse">CORE</div>
+                  </div>
+                  <p className="text-cyan-700 text-xs font-bold mb-2.5 tracking-wide">
+                    Focus: Continuous Discovery & Network Reconnaissance
+                  </p>
+                  <p className="text-gray-700 text-xs leading-relaxed mb-2 font-medium">
+                    <span className="font-bold text-gray-900">Best for:</span> External attack surface management and 24/7 network & port scanning to find "shadow IT."
+                  </p>
+                  <p className="text-gray-600 text-xs italic flex items-center gap-1.5 font-medium">
+                    <svg className="w-3.5 h-3.5 text-cyan-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                    </svg>
+                    See exactly what a hacker sees from the outside
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Tier 2: Deep Shield */}
+            <div className="group relative bg-white rounded-xl p-4 shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-purple-100/50 hover:border-purple-300/50 overflow-hidden">
+              {/* Colored accent border on left */}
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b from-purple-400 via-purple-500 to-indigo-600 rounded-l-xl group-hover:w-2 transition-all"></div>
+              {/* Subtle gradient overlay */}
+              <div className="absolute inset-0 bg-gradient-to-br from-purple-50/30 via-transparent to-indigo-50/30 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              
+              <div className="relative flex items-start gap-3 pl-2">
+                <div className="relative flex-shrink-0">
+                  <div className="absolute inset-0 bg-purple-400/40 rounded-lg blur-md group-hover:blur-lg transition-all"></div>
+                  <div className="relative bg-gradient-to-br from-purple-400 via-purple-500 to-indigo-600 rounded-lg p-2.5 shadow-xl shadow-purple-500/50 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
+                    <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                  </div>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <h3 className="text-lg font-extrabold text-gray-900">
+                      Tier 2: Deep Shield
+                    </h3>
+                    <div className="px-2.5 py-0.5 bg-gradient-to-r from-purple-500 via-purple-600 to-indigo-600 rounded-md text-white text-[9px] font-black uppercase tracking-wider shadow-lg shadow-purple-500/40 animate-pulse">PRO</div>
+                  </div>
+                  <p className="text-purple-700 text-xs font-bold mb-2.5 tracking-wide">
+                    Focus: Advanced Vulnerability Management & Agent-Based Intel
+                  </p>
+                  <p className="text-gray-700 text-xs leading-relaxed mb-2 font-medium">
+                    <span className="font-bold text-gray-900">Best for:</span> Comprehensive internal network scanning via downloadable agents and full CVE assessment.
+                  </p>
+                  <p className="text-gray-600 text-xs flex items-center gap-1.5 font-medium">
+                    <svg className="w-3.5 h-3.5 text-purple-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                    </svg>
+                    All Radar Scan features
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Tier 3: Exploit Scan */}
+            <div className="group relative bg-white rounded-xl p-4 shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-orange-100/50 hover:border-orange-300/50 overflow-hidden">
+              {/* Colored accent border on left */}
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b from-orange-400 via-orange-500 to-red-600 rounded-l-xl group-hover:w-2 transition-all"></div>
+              {/* Subtle gradient overlay */}
+              <div className="absolute inset-0 bg-gradient-to-br from-orange-50/30 via-transparent to-red-50/30 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              
+              <div className="relative flex items-start gap-3 pl-2">
+                <div className="relative flex-shrink-0">
+                  <div className="absolute inset-0 bg-orange-400/40 rounded-lg blur-md group-hover:blur-lg transition-all"></div>
+                  <div className="relative bg-gradient-to-br from-orange-400 via-orange-500 to-red-600 rounded-lg p-2.5 shadow-xl shadow-orange-500/50 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
+                    <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                  </div>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <h3 className="text-lg font-extrabold text-gray-900">
+                      Tier 3: Exploit Scan
+                    </h3>
+                    <div className="px-2.5 py-0.5 bg-gradient-to-r from-orange-500 via-orange-600 to-red-600 rounded-md text-white text-[9px] font-black uppercase tracking-wider shadow-lg shadow-orange-500/40 animate-pulse">ELITE</div>
+                  </div>
+                  <p className="text-orange-700 text-xs font-bold mb-2.5 tracking-wide">
+                    Focus: Automated Exploit Validation & Sandbox Testing
+                  </p>
+                  <p className="text-gray-700 text-xs leading-relaxed mb-2 font-medium">
+                    <span className="font-bold text-gray-900">Best for:</span> Proving risk through safe exploitation in Sandbox/Dev environments to eliminate false positives.
+                  </p>
+                  <p className="text-gray-600 text-xs flex items-center gap-1.5 font-medium">
+                    <svg className="w-3.5 h-3.5 text-orange-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                    </svg>
+                    All Deep Shield features
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Premium Footer */}
+          <div className="mt-6 text-center">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-white/90 to-white/80 backdrop-blur-md border border-indigo-200/50 rounded-lg shadow-lg shadow-indigo-500/10">
+              <svg className="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+              <p className="text-gray-700 text-[10px] font-bold">
+                Enterprise-grade security solutions tailored to your needs
+              </p>
             </div>
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }

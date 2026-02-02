@@ -3,6 +3,7 @@ import { useRouter, usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import Link from "next/link";
+import { useQueryClient } from "@tanstack/react-query";
 
 export default function DashboardLayout({
     children,
@@ -12,13 +13,49 @@ export default function DashboardLayout({
     const { isAuthenticated, isLoading } = useAuth();
     const router = useRouter();
     const pathname = usePathname();
+    const queryClient = useQueryClient();
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+    // Check session cookie existence
+    const hasSessionCookie = () => {
+        if (typeof document === 'undefined') return false;
+        return document.cookie.split(';').some(cookie => 
+            cookie.trim().startsWith('sessionid=')
+        );
+    };
+
     useEffect(() => {
-        if (!isLoading && !isAuthenticated) {
-            router.push("/login");
+        // Wait for authentication to complete loading
+        if (isLoading) {
+            return;
         }
-    }, [isLoading, isAuthenticated]);
+
+        // Only redirect if we're certain the user is not authenticated
+        // Check both React Query state and session cookie
+        const hasSession = hasSessionCookie();
+        
+        if (!isAuthenticated && !hasSession) {
+            console.log('[DashboardLayout] Not authenticated, redirecting to login');
+            queryClient.clear();
+            router.replace('/login');
+        }
+    }, [isLoading, isAuthenticated, router, queryClient]);
+
+    // Prevent back navigation after logout
+    useEffect(() => {
+        const handlePopState = () => {
+            const hasSession = hasSessionCookie();
+            if (!hasSession) {
+                console.log('[DashboardLayout] Blocked back navigation - no session');
+                // Clear cache and redirect
+                queryClient.clear();
+                window.location.replace('/login');
+            }
+        };
+
+        window.addEventListener('popstate', handlePopState);
+        return () => window.removeEventListener('popstate', handlePopState);
+    }, [queryClient]);
 
     if (isLoading) return <div>Loading...</div>;
 
@@ -117,7 +154,9 @@ export default function DashboardLayout({
                                 method: "POST",
                                 credentials: "include",
                             });
-                            window.location.href = "/login";
+                            // Use replace() instead of href to prevent back button navigation
+                            // This replaces the current history entry instead of adding a new one
+                            window.location.replace("/login");
                         }}
                         className="w-full flex items-center justify-center px-4 py-2.5 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white rounded-lg transition-all shadow-md hover:shadow-lg group"
                     >
